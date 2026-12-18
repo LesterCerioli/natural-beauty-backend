@@ -8,13 +8,17 @@ import {
   Post,
   Query,
 } from '@nestjs/common';
-import { ApiBearerAuth, ApiQuery, ApiTags } from '@nestjs/swagger';
+import { ApiQuery, ApiTags } from '@nestjs/swagger';
 import { SalonsService } from './salons.service';
 import { CreateSalonDto } from './dto/create-salon.dto';
 import { UpdateSalonDto } from './dto/update-salon.dto';
 
 @ApiTags('salons')
-@ApiBearerAuth('access-token')
+@ApiQuery({
+  name: 'Authorization',
+  required: true,
+  description: 'JWT token obtido em POST /auth/token',
+})
 @Controller('salons')
 export class SalonsController {
   constructor(private readonly salonsService: SalonsService) {}

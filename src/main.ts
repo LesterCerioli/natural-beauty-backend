@@ -30,18 +30,10 @@ async function bootstrap() {
     .setTitle('Natural Beauty API')
     .setDescription(
       'REST API for the Natural Beauty Salon application. ' +
-        'All endpoints require a JWT Bearer token obtained from POST /auth/token (expires in 120 seconds).',
+        'All endpoints require a JWT token obtained from POST /auth/token (expires in 120 seconds) ' +
+        'sent in the Authorization query parameter.',
     )
     .setVersion('1.0')
-    .addBearerAuth(
-      {
-        type: 'http',
-        scheme: 'bearer',
-        bearerFormat: 'JWT',
-        description: 'Enter the JWT obtained from POST /auth/token',
-      },
-      'access-token',
-    )
     .build();
 
   const document = SwaggerModule.createDocument(app, swaggerConfig);
