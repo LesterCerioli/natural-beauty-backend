@@ -57,7 +57,12 @@ export class Salon {
   @Column({ type: 'varchar', length: 50, nullable: true })
   timezone: string | null;
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({
+    description: 'Código ISO 4217 da moeda (3 letras maiúsculas)',
+    example: 'USD',
+    minLength: 3,
+    maxLength: 3,
+  })
   @Column({ type: 'varchar', length: 3, nullable: true })
   currency: string | null;
 
