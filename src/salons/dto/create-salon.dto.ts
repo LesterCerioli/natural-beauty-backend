@@ -1,5 +1,12 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsNotEmpty, IsObject, IsOptional, IsString } from 'class-validator';
+import {
+  IsNotEmpty,
+  IsObject,
+  IsOptional,
+  IsString,
+  Length,
+  Matches,
+} from 'class-validator';
 
 export class CreateSalonDto {
   @ApiProperty()
@@ -57,9 +64,18 @@ export class CreateSalonDto {
   @IsString()
   timezone?: string;
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({
+    description:
+      'Código ISO 4217 da moeda (3 letras maiúsculas), ex.: USD, BRL, EUR',
+    example: 'USD',
+    minLength: 3,
+    maxLength: 3,
+    pattern: '^[A-Z]{3}$',
+  })
   @IsOptional()
   @IsString()
+  @Length(3, 3)
+  @Matches(/^[A-Z]{3}$/)
   currency?: string;
 
   @ApiPropertyOptional()
