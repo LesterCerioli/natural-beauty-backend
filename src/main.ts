@@ -34,10 +34,18 @@ async function bootstrap() {
         'sent in the Authorization query parameter.',
     )
     .setVersion('1.0')
+    .addServer('/')
     .build();
 
+  const swaggerUiVersion = '5.35.0';
   const document = SwaggerModule.createDocument(app, swaggerConfig);
   SwaggerModule.setup('docs', app, document, {
+    customCssUrl: `https://cdn.jsdelivr.net/npm/swagger-ui-dist@${swaggerUiVersion}/swagger-ui.css`,
+    customJs: [
+      `https://cdn.jsdelivr.net/npm/swagger-ui-dist@${swaggerUiVersion}/swagger-ui-bundle.js`,
+      `https://cdn.jsdelivr.net/npm/swagger-ui-dist@${swaggerUiVersion}/swagger-ui-standalone-preset.js`,
+    ],
+    customfavIcon: `https://cdn.jsdelivr.net/npm/swagger-ui-dist@${swaggerUiVersion}/favicon-32x32.png`,
     swaggerOptions: { persistAuthorization: true },
   });
 
